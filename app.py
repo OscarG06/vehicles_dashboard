@@ -22,13 +22,13 @@ if hist_button:
     fig = go.Figure(data=[go.Histogram(x=df['odometer'])])
 
     # Se añade título y etiquetas en los ejes
-    fig.update_layout(title_text='Distribución del Odómetro', xaxis_title='Odómetro (millas)', yaxis_title= 'Cantidad Vehículos')
+    fig.update_layout(title_text='Distribución del Odómetro', xaxis_title='Odómetro (millas)', yaxis_title= 'Cantidad de vehículos')
 
     # Mostrar el gráfico Plotly interactivo en la aplicación Streamlit
     # 'width='stretch' ajusta el ancho del gráfico al contenedor
     st.plotly_chart(fig, width='stretch')
 
-# Crear un botón en la aplicación Streamlit para histograma
+# Crear un botón en la aplicación Streamlit para gráfico de dispersión
 disp_button = st.button('Construir gráfico de dispersión')
 
 # Lógica a ejecutar cuando se hace clic en el botón
@@ -46,12 +46,3 @@ if disp_button:
     # 'width='stretch' ajusta el ancho del gráfico al contenedor
     st.plotly_chart(fig, width='stretch')
 
-# crear casilla de verificación
-build_histogram = st.checkbox('Construir un histograma')
-build_disp = st.checkbox('Construir un gráfico de dispersión')
-
-if build_histogram: # si la casilla de verificación está seleccionada
-    st.write('Construir un histograma para la columna odómetro')
-
-if build_disp: # si la casilla de verificación está seleccionada
-    st.write('Construir un gráfico de dispersión con la relación entre odómetro y precio')
